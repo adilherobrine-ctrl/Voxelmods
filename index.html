@@ -1,19 +1,83 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#16181c"><meta name="description" content="Discover, download, and create mods for VOXEL — by Adil.">
-  <title>VoxelMods — Mods for VOXEL</title><link rel="stylesheet" href="./style.css">
-  <script defer src="./app.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16181c">
+  <meta name="description" content="Discover and download community mods for VOXEL — by Adil.">
+  <title>VoxelMods — Mods for VOXEL</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#top" aria-label="VoxelMods home"><span class="brand-cube">V</span><span>Voxel<span class="brand-light">Mods</span></span></a><nav class="topnav"><a class="nav-active" href="#discover">Discover</a><a href="#create" data-tab="create">Create a Mod</a></nav><div class="top-actions"><span class="online-dot"></span><span class="top-label">VOXEL — by Adil</span><a class="github-link" href="#mods">Explore mods <span>↗</span></a></div></header>
-<main id="top"><section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="eyebrow-mark">✦</span> THE MODDING COMMUNITY FOR VOXEL</div><h1>Make your world<br> <span>more yours.</span></h1><p>Discover handcrafted mods, shape your gameplay, and build something new for VOXEL — by Adil.</p><div class="hero-buttons"><a class="button button-primary" href="#discover">Explore mods <span>↓</span></a><button class="button button-quiet" data-tab="create">Create a mod <span>↗</span></button></div><div class="hero-stats"><div><strong>12</strong><span>ready-to-play mods</span></div><i></i><div><strong>100%</strong><span>VOXEL compatible</span></div></div></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">·</span><div class="pixel-cube"><div class="cube-face cube-top"></div><div class="cube-face cube-left"></div><div class="cube-face cube-right"></div><span class="cube-glint"></span></div><div class="art-caption"><span class="art-dot"></span> YOUR NEXT ADVENTURE AWAITS</div></div></section>
-<section class="content-wrap" id="discover"><div class="section-heading"><div><div class="eyebrow">THE COMMUNITY LIBRARY</div><h2>Discover mods<span class="heading-period">.</span></h2></div><div class="heading-note">Made for curious players <span>✳</span></div></div>
-<div class="controls"><label class="searchbox"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search mods..." autocomplete="off"><kbd>⌘ K</kbd></label><div class="sort-wrap"><span>Sort by</span><select id="sortSelect" aria-label="Sort mods"><option value="popular">Most popular</option><option value="name">Name A–Z</option><option value="newest">Recently added</option></select><span class="select-chevron">⌄</span></div></div>
-<div class="category-row" id="categoryRow" aria-label="Mod categories"></div><div class="results-line"><span id="resultCount">Showing 12 mods</span><span class="compatibility"><span>✓</span> Compatible with VOXEL</span></div><div class="mod-grid" id="modGrid" aria-live="polite"></div><div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>No mods found</h3><p>Try a different search or category.</p></div></section>
-<section class="create-section" id="create"><div class="create-glow"></div><div class="create-inner"><div class="eyebrow"><span class="eyebrow-mark">✦</span> YOUR IDEAS, YOUR WORLD</div><h2>Build your own<br><span>Voxel mod.</span></h2><p>Start with a blank canvas, choose a name, and export a ready-to-install <code>.voxelmod.json</code> file.</p><button class="button button-primary" id="openBuilder">Open the mod creator <span>↗</span></button><div class="create-note"><span>⌘</span> No tools to install. Just your imagination.</div></div><div class="code-card" aria-hidden="true"><div class="code-top"><div class="code-dots"><b></b><b></b><b></b></div><span>my-first-mod.voxelmod.json</span><span class="code-status">● READY</span></div><div class="code-body"><div><i>01</i><span class="code-punc">{</span></div><div><i>02</i><span class="indent"><b>"formatVersion"</b>: <em>1</em>,</span></div><div><i>03</i><span class="indent"><b>"meta"</b>: {</span></div><div><i>04</i><span class="indent2"><b>"name"</b>: <em>"My First Mod"</em>,</span></div><div><i>05</i><span class="indent2"><b>"author"</b>: <em>"Adil"</em></span></div><div><i>06</i><span class="indent">},</span></div><div><i>07</i><span class="indent"><b>"script"</b>: <em>"VoxelAPI.on(...)"</em></span></div><div><i>08</i><span class="code-punc">}</span></div></div><div class="code-footer"><span><span class="footer-check">✓</span> VOXEL COMPATIBLE</span><span>JSON&nbsp; · &nbsp;UTF-8</span></div></div></section>
-</main><footer><a class="brand footer-brand" href="#top"><span class="brand-cube">V</span><span>Voxel<span class="brand-light">Mods</span></span></a><span>Made for worlds worth exploring.</span><span>VOXEL — by Adil <b>·</b> <span id="year">2026</span></span></footer>
-<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></section></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-</body></html>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="VoxelMods home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 9.5 16 4l10 5.5v12L16 27 6 21.5z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m6.5 9.7 9.5 5.2 9.5-5.2M16 15v11.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m11 7 10 5.5" stroke="currentColor" stroke-width="1.5" opacity=".65"/></svg></span>
+        <span class="brand-name">VoxelMods</span><span class="game-badge">for VOXEL — by Adil</span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a class="nav-tab active" href="#discover">Discover</a>
+        <button class="nav-tab" type="button" data-action="create">Create a Mod</button>
+      </nav>
+      <label class="search-wrap" aria-label="Search mods">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Search mods..." autocomplete="off">
+        <kbd>Ctrl K</kbd>
+      </label>
+      <button class="mobile-create" type="button" data-action="create" aria-label="Create a mod">+</button>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="hero" id="discover">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> THE COMMUNITY MOD LIBRARY</div>
+        <h1>Make your world<br><span>more yours.</span></h1>
+        <p>Discover and download community mods for <strong>VOXEL</strong>.<br class="desktop-break"> Built by players, ready for your next world.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" type="button" data-action="create"><span class="plus">+</span> Create a Mod</button>
+          <button class="button button-quiet" type="button" data-action="install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4"/></svg>How to install</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="cube cube-back"><i></i><b></b><em></em></div>
+        <div class="cube cube-front"><i></i><b></b><em></em></div>
+        <span class="spark spark-a">✦</span><span class="spark spark-b">✧</span>
+        <div class="art-caption"><span class="art-pulse"></span> A world of possibilities</div>
+      </div>
+      <div class="hero-foot"><span><strong>12</strong> hand-picked mods</span><span class="foot-divider"></span><span>Made for the VOXEL community</span><span class="hero-version">VOXEL <b>1.0+</b></span></div>
+    </section>
+
+    <section class="library" aria-label="Mod library">
+      <div class="section-heading">
+        <div><div class="eyebrow muted-eyebrow">THE LIBRARY</div><h2>Explore mods</h2></div>
+        <div class="sort-area"><label for="sortSelect">Sort by</label><div class="select-wrap"><select id="sortSelect" aria-label="Sort mods"><option value="downloads">Most downloaded</option><option value="alphabetical">Alphabetical (A–Z)</option><option value="newest">Newest version</option></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></div></div>
+      </div>
+      <div class="filter-row">
+        <div class="pills" id="categoryFilters" role="group" aria-label="Filter by category">
+          <button class="filter-pill selected" type="button" data-category="All mods">All mods</button>
+          <button class="filter-pill" type="button" data-category="Optimization">Optimization</button>
+          <button class="filter-pill" type="button" data-category="Shaders &amp; Visuals">Shaders &amp; Visuals</button>
+          <button class="filter-pill" type="button" data-category="Utility">Utility</button>
+          <button class="filter-pill" type="button" data-category="World Gen &amp; Structures">World Gen &amp; Structures</button>
+          <button class="filter-pill" type="button" data-category="Equipment &amp; Combat">Equipment &amp; Combat</button>
+          <button class="filter-pill" type="button" data-category="Physics">Physics</button>
+        </div>
+        <div class="result-count" id="resultCount" aria-live="polite">Showing 12 mods</div>
+      </div>
+      <div class="mod-grid" id="modGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>No mods found</h3><p>Try a different search or category.</p><button type="button" class="button button-quiet" data-action="reset">Clear filters</button></div>
+    </section>
+    <footer class="site-footer"><a href="#top" class="footer-brand"><span class="footer-mark">◇</span> VoxelMods</a><span>Made for VOXEL — by Adil</span><span class="footer-right">Community-made. World-changing.</span></footer>
+  </main>
+
+  <div class="modal-layer" id="modalLayer" hidden>
+    <div class="modal-backdrop" data-action="backdrop"></div>
+    <section class="modal" id="modalContent" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"></section>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
