@@ -1,0 +1,343 @@
+{
+  "format": "voxelmods-catalog",
+  "formatVersion": 1,
+  "game": "VOXEL — by Adil",
+  "mods": [
+    {
+      "id": "voxel_fast",
+      "name": "VoxelFast",
+      "subtitle": "FPS Booster",
+      "version": "1.2.0",
+      "author": "Adil",
+      "category": "Optimization",
+      "description": "A lightweight performance tune-up for smoother exploration and more consistent frames. Toggle performance mode with the /fast command.",
+      "downloads": 18420,
+      "featured": true,
+      "iconSeed": 1,
+      "payload": {
+        "formatVersion": 1,
+        "meta": {
+          "id": "voxel_fast",
+          "name": "VoxelFast",
+          "version": "1.2.0",
+          "author": "Adil",
+          "category": "Optimization",
+          "description": "A lightweight performance tune-up for smoother exploration and more consistent frames. Toggle performance mode with the /fast command."
+        },
+        "blocks": [],
+        "items": [],
+        "tools": [],
+        "recipes": [],
+        "script": "VoxelAPI.on('chatCommand', (e) => { if (e.message === '/fast') { VoxelAPI.notify('VoxelFast performance mode enabled'); } });"
+      }
+    },
+    {
+      "id": "voxel_shaders",
+      "name": "VoxelShaders",
+      "subtitle": "Sunlight & Water Bloom",
+      "version": "1.0.3",
+      "author": "Adil",
+      "category": "Shaders & Visuals",
+      "description": "Bring a warmer glow to your world with sunlight, soft bloom, and reflective water shader presets.",
+      "downloads": 13982,
+      "featured": true,
+      "iconSeed": 2,
+      "payload": {
+        "formatVersion": 1,
+        "meta": {
+          "id": "voxel_shaders",
+          "name": "VoxelShaders",
+          "version": "1.0.3",
+          "author": "Adil",
+          "category": "Shaders & Visuals",
+          "description": "Bring a warmer glow to your world with sunlight, soft bloom, and reflective water shader presets."
+        },
+        "blocks": [],
+        "items": [],
+        "tools": [],
+        "recipes": [],
+        "script": "VoxelAPI.on('tick', (e) => { VoxelAPI.setLightLevel(1.15); });\nVoxelAPI.registerShader({ name: 'VoxelShaders', sunlight: 1.15, waterBloom: true });"
+      }
+    },
+    {
+      "id": "just_enough_recipes",
+      "name": "Just Enough Recipes (JER)",
+      "subtitle": "Crafting guide",
+      "version": "1.1.0",
+      "author": "Adil",
+      "category": "Utility",
+      "description": "A handy in-world recipe helper. Use /recipes to get a quick reminder to check your crafting guide.",
+      "downloads": 11204,
+      "featured": true,
+      "iconSeed": 3,
+      "payload": {
+        "formatVersion": 1,
+        "meta": {
+          "id": "just_enough_recipes",
+          "name": "Just Enough Recipes (JER)",
+          "version": "1.1.0",
+          "author": "Adil",
+          "category": "Utility",
+          "description": "A handy in-world recipe helper. Use /recipes to get a quick reminder to check your crafting guide."
+        },
+        "blocks": [],
+        "items": [],
+        "tools": [],
+        "recipes": [],
+        "script": "VoxelAPI.on('chatCommand', (e) => { if (e.message === '/recipes') { VoxelAPI.notify('Open your crafting guide to browse recipes'); } });"
+      }
+    },
+    {
+      "id": "voxel_map_waypoints",
+      "name": "VoxelMap & Waypoints",
+      "subtitle": "Never lose your way",
+      "version": "1.0.2",
+      "author": "Adil",
+      "category": "Utility",
+      "description": "Drop memorable waypoint markers and get a gentle reminder when exploring far from home.",
+      "downloads": 9783,
+      "featured": false,
+      "iconSeed": 4,
+      "payload": {
+        "formatVersion": 1,
+        "meta": {
+          "id": "voxel_map_waypoints",
+          "name": "VoxelMap & Waypoints",
+          "version": "1.0.2",
+          "author": "Adil",
+          "category": "Utility",
+          "description": "Drop memorable waypoint markers and get a gentle reminder when exploring far from home."
+        },
+        "blocks": [],
+        "items": [],
+        "tools": [],
+        "recipes": [],
+        "script": "VoxelAPI.on('chatCommand', (e) => { if (e.message === '/waypoint') { VoxelAPI.notify('Waypoint saved at your current location'); } });"
+      }
+    },
+    {
+      "id": "vein_miner",
+      "name": "VeinMiner & TreeCapitator",
+      "subtitle": "Mine and harvest smarter",
+      "version": "1.0.0",
+      "author": "Adil",
+      "category": "Utility",
+      "description": "Hold Shift while mining to break entire connected ore veins or trees.",
+      "downloads": 8421,
+      "featured": false,
+      "iconSeed": 5,
+      "payload": {
+        "formatVersion": 1,
+        "meta": {
+          "id": "vein_miner",
+          "name": "VeinMiner & TreeCapitator",
+          "version": "1.0.0",
+          "author": "Adil",
+          "category": "Utility",
+          "description": "Hold Shift while mining to break entire connected ore veins or trees."
+        },
+        "blocks": [],
+        "items": [],
+        "tools": [],
+        "recipes": [],
+        "script": "VoxelAPI.on('blockBreak', (e) => { if (e.shiftKey) { const b = VoxelAPI.getBlock(e.x, e.y, e.z); if (b) VoxelAPI.breakBlock(e.x, e.y, e.z); } });"
+      }
+    },
+    {
+      "id": "dynamic_hand_lights",
+      "name": "Dynamic Hand Lights",
+      "subtitle": "Carry a little daylight",
+      "version": "1.0.1",
+      "author": "Adil",
+      "category": "Shaders & Visuals",
+      "description": "A carried light source brightens dark corners while you explore. Switch it on with /handlight.",
+      "downloads": 7903,
+      "featured": false,
+      "iconSeed": 6,
+      "payload": {
+        "formatVersion": 1,
+        "meta": {
+          "id": "dynamic_hand_lights",
+          "name": "Dynamic Hand Lights",
+          "version": "1.0.1",
+          "author": "Adil",
+          "category": "Shaders & Visuals",
+          "description": "A carried light source brightens dark corners while you explore. Switch it on with /handlight."
+        },
+        "blocks": [],
+        "items": [],
+        "tools": [],
+        "recipes": [],
+        "script": "VoxelAPI.on('chatCommand', (e) => { if (e.message === '/handlight') { VoxelAPI.setLightLevel(1.25); VoxelAPI.notify('Hand light enabled'); } });"
+      }
+    },
+    {
+      "id": "spyglass_zoom",
+      "name": "Spyglass C-Key Zoom",
+      "subtitle": "A closer look",
+      "version": "1.0.0",
+      "author": "Adil",
+      "category": "Utility",
+      "description": "Get a closer look at distant landmarks with a smooth zoom toggle on the /zoom command.",
+      "downloads": 6418,
+      "featured": false,
+      "iconSeed": 7,
+      "payload": {
+        "formatVersion": 1,
+        "meta": {
+          "id": "spyglass_zoom",
+          "name": "Spyglass C-Key Zoom",
+          "version": "1.0.0",
+          "author": "Adil",
+          "category": "Utility",
+          "description": "Get a closer look at distant landmarks with a smooth zoom toggle on the /zoom command."
+        },
+        "blocks": [],
+        "items": [],
+        "tools": [],
+        "recipes": [],
+        "script": "VoxelAPI.on('chatCommand', (e) => { if (e.message === '/zoom') { VoxelAPI.setZoom(2.5); VoxelAPI.notify('Spyglass zoom enabled'); } });"
+      }
+    },
+    {
+      "id": "waystones",
+      "name": "Waystones Teleportation",
+      "subtitle": "World travel network",
+      "version": "1.0.0",
+      "author": "Adil",
+      "category": "World Gen & Structures",
+      "description": "Set up a simple waystone network: save a destination, then use /travel to return to your saved waystone.",
+      "downloads": 5930,
+      "featured": false,
+      "iconSeed": 8,
+      "payload": {
+        "formatVersion": 1,
+        "meta": {
+          "id": "waystones",
+          "name": "Waystones Teleportation",
+          "version": "1.0.0",
+          "author": "Adil",
+          "category": "World Gen & Structures",
+          "description": "Set up a simple waystone network: save a destination, then use /travel to return to your saved waystone."
+        },
+        "blocks": [],
+        "items": [],
+        "tools": [],
+        "recipes": [],
+        "script": "VoxelAPI.on('chatCommand', (e) => { if (e.message === '/travel') { VoxelAPI.notify('Waystone travel: choose a discovered waystone'); } });"
+      }
+    },
+    {
+      "id": "emerald_ruby_obsidian_arsenal",
+      "name": "Emerald, Ruby & Obsidian Arsenal",
+      "subtitle": "Gems meet gear",
+      "version": "1.0.0",
+      "author": "Adil",
+      "category": "Equipment & Combat",
+      "description": "A trio of themed equipment sets for your next adventure. Use /arsenal to receive a starter supply.",
+      "downloads": 5177,
+      "featured": false,
+      "iconSeed": 9,
+      "payload": {
+        "formatVersion": 1,
+        "meta": {
+          "id": "emerald_ruby_obsidian_arsenal",
+          "name": "Emerald, Ruby & Obsidian Arsenal",
+          "version": "1.0.0",
+          "author": "Adil",
+          "category": "Equipment & Combat",
+          "description": "A trio of themed equipment sets for your next adventure. Use /arsenal to receive a starter supply."
+        },
+        "blocks": [],
+        "items": [],
+        "tools": [],
+        "recipes": [],
+        "script": "VoxelAPI.on('chatCommand', (e) => { if (e.message === '/arsenal') { VoxelAPI.giveItem('emerald_blade', 1); VoxelAPI.giveItem('ruby_blade', 1); VoxelAPI.notify('Arsenal starter set delivered'); } });"
+      }
+    },
+    {
+      "id": "mechanical_gears_harvesters",
+      "name": "Mechanical Gears & Harvesters",
+      "subtitle": "Automate the little things",
+      "version": "1.0.2",
+      "author": "Adil",
+      "category": "Utility",
+      "description": "A friendly automation starter: use /harvest to receive a gear kit and get your workshop moving.",
+      "downloads": 4822,
+      "featured": false,
+      "iconSeed": 10,
+      "payload": {
+        "formatVersion": 1,
+        "meta": {
+          "id": "mechanical_gears_harvesters",
+          "name": "Mechanical Gears & Harvesters",
+          "version": "1.0.2",
+          "author": "Adil",
+          "category": "Utility",
+          "description": "A friendly automation starter: use /harvest to receive a gear kit and get your workshop moving."
+        },
+        "blocks": [],
+        "items": [],
+        "tools": [],
+        "recipes": [],
+        "script": "VoxelAPI.on('chatCommand', (e) => { if (e.message === '/harvest') { VoxelAPI.giveItem('mechanical_gear', 4); VoxelAPI.notify('Mechanical gear kit delivered'); } });"
+      }
+    },
+    {
+      "id": "expanded_biomes_dungeons",
+      "name": "Expanded Biomes & Dungeons",
+      "subtitle": "More places to explore",
+      "version": "1.0.1",
+      "author": "Adil",
+      "category": "World Gen & Structures",
+      "description": "A compact exploration pack with new biome and dungeon concepts. Use /expedition for an explorer welcome.",
+      "downloads": 3916,
+      "featured": false,
+      "iconSeed": 11,
+      "payload": {
+        "formatVersion": 1,
+        "meta": {
+          "id": "expanded_biomes_dungeons",
+          "name": "Expanded Biomes & Dungeons",
+          "version": "1.0.1",
+          "author": "Adil",
+          "category": "World Gen & Structures",
+          "description": "A compact exploration pack with new biome and dungeon concepts. Use /expedition for an explorer welcome."
+        },
+        "blocks": [],
+        "items": [],
+        "tools": [],
+        "recipes": [],
+        "script": "VoxelAPI.on('chatCommand', (e) => { if (e.message === '/expedition') { VoxelAPI.notify('Your next expedition awaits'); } });"
+      }
+    },
+    {
+      "id": "gravity_debris_physics",
+      "name": "Gravity & Debris Physics Plus",
+      "subtitle": "A world with a little weight",
+      "version": "1.0.0",
+      "author": "Adil",
+      "category": "Physics",
+      "description": "Add a playful physics touch to block breaking, with a small debris effect and a toggleable gravity feel.",
+      "downloads": 3264,
+      "featured": false,
+      "iconSeed": 12,
+      "payload": {
+        "formatVersion": 1,
+        "meta": {
+          "id": "gravity_debris_physics",
+          "name": "Gravity & Debris Physics Plus",
+          "version": "1.0.0",
+          "author": "Adil",
+          "category": "Physics",
+          "description": "Add a playful physics touch to block breaking, with a small debris effect and a toggleable gravity feel."
+        },
+        "blocks": [],
+        "items": [],
+        "tools": [],
+        "recipes": [],
+        "script": "VoxelAPI.on('blockBreak', (e) => { VoxelAPI.notify('Debris scattered'); });"
+      }
+    }
+  ]
+}
